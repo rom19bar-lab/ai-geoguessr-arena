@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI GeoGuessr Arena</title><link rel="stylesheet" href="/style.css">
+  <script src="/config.js"></script>
+</head>
+<body>
+<header><div class="brand">🗿 AI GEOGUESSR <span>ARENA</span></div><div class="pill">DUEL MODE</div></header>
+<main>
+  <section class="top">
+    <div><p class="eyebrow">ОДИН МИР · ЧЕТЫРЕ УЧАСТНИКА</p><h1>Кто лучше знает мир?</h1><p class="sub">Ты против нейросетей. Одна панорама — отдельные догадки.</p></div>
+    <button id="newRound">Новая локация ↗</button>
+  </section>
+  <div class="notice" id="status">Нажми «Новая локация», чтобы начать. Для панорам нужен Google Maps API key.</div>
+  <section class="game">
+    <div class="street" id="street"><div class="empty">🌍<br><b>Здесь появится Street View</b><small>После запуска раунда можно ходить по улице и вращать обзор.</small></div></div>
+    <aside>
+      <h2>Участники</h2>
+      <div class="player human"><b>ТЫ</b><span id="youStatus">Ждёт ответа</span></div>
+      <div class="player"><b>GPT</b><span id="gptStatus">Не запускался</span></div>
+      <div class="player"><b>GEMINI</b><span id="geminiStatus">Не запускался</span></div>
+      <p class="privacy">🔒 Нейросети получают только снимок панорамы. Твои догадки и координаты цели им не отправляются.</p>
+    </aside>
+  </section>
+  <section class="bottom">
+    <div class="guess">
+      <h2>Твоя догадка</h2><p>Кликни по карте, чтобы поставить метку.</p>
+      <div id="map"></div>
+      <button id="lockGuess" disabled>Зафиксировать мой ответ</button>
+    </div>
+    <div class="results">
+      <h2>Ответы AI</h2><div id="aiResults" class="muted">Сначала начни раунд.</div>
+      <div id="reveal" class="reveal"></div>
+    </div>
+  </section>
+  <footer>Демо-проект. Google Maps Platform и AI API могут тарифицироваться отдельно.</footer>
+</main>
+<script src="/app.js"></script>
+<script>
+  if (window.GOOGLE_MAPS_API_KEY) {
+    const s=document.createElement("script");
+    s.src="https://maps.googleapis.com/maps/api/js?key="+encodeURIComponent(window.GOOGLE_MAPS_API_KEY)+"&callback=initMaps";
+    s.async=true; s.defer=true; document.head.appendChild(s);
+  }
+</script>
+</body></html>
